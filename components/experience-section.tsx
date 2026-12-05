@@ -25,7 +25,10 @@ export default function ExperienceSection() {
         {experiences.map((exp, i) => {
           const isOpen = open === i
           return (
-            <li key={exp.company} className="border-t border-border last:border-b">
+            <li
+              key={exp.company}
+              className="border-border border-t last:border-b"
+            >
               <button
                 type="button"
                 onClick={() => setOpen(isOpen ? null : i)}
@@ -36,7 +39,7 @@ export default function ExperienceSection() {
                 <span className="text-muted-foreground col-span-12 text-sm tabular-nums md:col-span-3">
                   {formatRange(exp.year)}
                 </span>
-                <span className="display col-span-10 text-[clamp(2.75rem,6.5vw,6.5rem)] font-extrabold transition-colors duration-300 group-hover:text-cobalt md:col-span-6 dark:group-hover:text-lilac">
+                <span className="display group-hover:text-cobalt dark:group-hover:text-lilac col-span-10 text-[clamp(2.75rem,6.5vw,6.5rem)] font-extrabold transition-colors duration-300 md:col-span-6">
                   {exp.company}
                 </span>
                 <span className="col-span-2 flex justify-end md:order-last md:col-span-1">
@@ -67,7 +70,7 @@ export default function ExperienceSection() {
                   >
                     <div className="grid grid-cols-12 gap-x-4 px-5 pb-10 md:px-8">
                       <div
-                        className="col-span-12 max-w-[64ch] text-[15px] leading-relaxed md:col-span-6 md:col-start-4 [&_li]:relative [&_li]:pl-5 [&_li]:before:absolute [&_li]:before:top-[0.6em] [&_li]:before:left-0 [&_li]:before:h-1.5 [&_li]:before:w-1.5 [&_li]:before:rounded-full [&_li]:before:bg-cobalt dark:[&_li]:before:bg-lilac [&_ul]:space-y-3"
+                        className="[&_li]:before:bg-cobalt dark:[&_li]:before:bg-lilac col-span-12 max-w-[64ch] text-[15px] leading-relaxed md:col-span-6 md:col-start-4 [&_li]:relative [&_li]:pl-5 [&_li]:before:absolute [&_li]:before:top-[0.6em] [&_li]:before:left-0 [&_li]:before:h-1.5 [&_li]:before:w-1.5 [&_li]:before:rounded-full [&_ul]:space-y-3"
                         dangerouslySetInnerHTML={{ __html: exp.description }}
                       />
                       {exp.link && (
@@ -75,7 +78,7 @@ export default function ExperienceSection() {
                           href={exp.link}
                           target="_blank"
                           rel="noreferrer"
-                          className="col-span-12 mt-6 self-start text-sm underline decoration-1 underline-offset-4 hover:text-cobalt md:col-span-2 md:mt-0 md:text-right dark:hover:text-lilac"
+                          className="hover:text-cobalt dark:hover:text-lilac col-span-12 mt-6 self-start text-sm underline decoration-1 underline-offset-4 md:col-span-2 md:mt-0 md:text-right"
                         >
                           Visit {exp.company}
                         </a>

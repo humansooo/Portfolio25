@@ -18,13 +18,11 @@ export default function ContactSection() {
       className="relative h-[100svh] min-h-[600px]"
       style={{ clipPath: 'polygon(0 0, 100% 0, 100% 100%, 0 100%)' }}
     >
-      <footer
-        className="bg-cobalt text-paper fixed bottom-0 flex h-[100svh] min-h-[600px] w-full flex-col justify-between px-5 pt-24 pb-5 md:px-8 md:pb-6"
-      >
+      <footer className="bg-cobalt text-paper fixed bottom-0 flex h-[100svh] min-h-[600px] w-full flex-col justify-between px-5 pt-24 pb-5 md:px-8 md:pb-6">
         <div className="grid grid-cols-12 gap-x-4 gap-y-6">
           <h2 className="col-span-12 text-[clamp(1.75rem,3.6vw,3.5rem)] leading-[1.08] font-medium tracking-[-0.03em] md:col-span-7">
-            Got a product that needs shipping? I’m open to full-time roles
-            and contract work.
+            Got a product that needs shipping? I’m open to full-time roles and
+            contract work.
           </h2>
           <p className="text-paper/70 col-span-12 max-w-[34ch] md:col-span-3 md:col-start-10">
             Email is the fastest way to reach me. I usually reply within a day.

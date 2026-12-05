@@ -17,7 +17,7 @@ export default function SkillsSection() {
         {groups.map((g) => (
           <div
             key={g.label}
-            className="grid grid-cols-12 items-baseline gap-x-4 gap-y-2 border-t border-border px-5 py-5 last:border-b md:px-8"
+            className="border-border grid grid-cols-12 items-baseline gap-x-4 gap-y-2 border-t px-5 py-5 last:border-b md:px-8"
           >
             <dt className="text-muted-foreground col-span-12 text-sm md:col-span-3">
               {g.label}

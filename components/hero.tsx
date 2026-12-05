@@ -25,18 +25,21 @@ function RisingWord({
   return (
     <span className={className} style={style} aria-hidden>
       <span ref={innerRef} className="inline-block whitespace-nowrap">
-      {word.split('').map((char, i) => (
-        <span key={i} className="inline-block overflow-hidden pb-[0.04em] align-bottom">
-          <motion.span
-            className="inline-block"
-            initial={{ y: '105%' }}
-            animate={ready ? { y: '0%' } : undefined}
-            transition={{ duration: 1.1, ease, delay: delay + i * 0.045 }}
+        {word.split('').map((char, i) => (
+          <span
+            key={i}
+            className="inline-block overflow-hidden pb-[0.04em] align-bottom"
           >
-            {char}
-          </motion.span>
-        </span>
-      ))}
+            <motion.span
+              className="inline-block"
+              initial={{ y: '105%' }}
+              animate={ready ? { y: '0%' } : undefined}
+              transition={{ duration: 1.1, ease, delay: delay + i * 0.045 }}
+            >
+              {char}
+            </motion.span>
+          </span>
+        ))}
       </span>
     </span>
   )

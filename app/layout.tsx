@@ -11,6 +11,7 @@ const display = Big_Shoulders({
   subsets: ['latin'],
   variable: '--font-display-face',
   weight: ['700', '800', '900'],
+  adjustFontFallback: false,
 })
 
 const sans = Schibsted_Grotesk({

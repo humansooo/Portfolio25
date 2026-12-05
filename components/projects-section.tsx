@@ -41,16 +41,16 @@ export default function ProjectsSection() {
         count={projects.length}
       />
 
-      <ul
-        className="mt-10 md:mt-14"
-        onPointerLeave={() => setActive(null)}
-      >
+      <ul className="mt-10 md:mt-14" onPointerLeave={() => setActive(null)}>
         {projects.map((project, i) => {
           const { name, kind } = splitTitle(project.title)
           const dimmed = active !== null && active !== i
           const Tag = project.link ? 'a' : 'div'
           return (
-            <li key={project.title} className="border-t border-border last:border-b">
+            <li
+              key={project.title}
+              className="border-border border-t last:border-b"
+            >
               <Tag
                 {...(project.link
                   ? { href: project.link, target: '_blank', rel: 'noreferrer' }
