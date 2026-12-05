@@ -1,27 +1,22 @@
 import type React from 'react'
 import '@/app/globals.css'
 import type { Metadata } from 'next'
-import { Inter, Instrument_Serif, Geist_Mono } from 'next/font/google'
+import { Big_Shoulders, Schibsted_Grotesk } from 'next/font/google'
 import { ThemeProvider } from '@/lib/theme-provider'
 import { Toaster } from '@/components/ui/sonner'
-import { ThemeToggle } from '@/components/theme-toggle'
+import SmoothScroll from '@/components/smooth-scroll'
+import Cursor from '@/components/cursor'
 
-const inter = Inter({
+const display = Big_Shoulders({
+  subsets: ['latin'],
+  variable: '--font-display-face',
+  weight: ['700', '800', '900'],
+})
+
+const sans = Schibsted_Grotesk({
   subsets: ['latin'],
   variable: '--font-sans-face',
-})
-
-const instrumentSerif = Instrument_Serif({
-  subsets: ['latin'],
-  variable: '--font-serif-face',
-  weight: ['400'],
-  style: ['normal', 'italic'],
-})
-
-const geistMono = Geist_Mono({
-  subsets: ['latin'],
-  variable: '--font-mono-face',
-  weight: ['400', '500'],
+  weight: ['400', '500', '600'],
 })
 
 export const metadata: Metadata = {
@@ -87,7 +82,7 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${inter.variable} ${instrumentSerif.variable} ${geistMono.variable}`}
+      className={`${display.variable} ${sans.variable}`}
     >
       <head>
         <link rel="icon" href="/icon.svg" type="image/svg+xml" sizes="32x32" />
@@ -99,11 +94,9 @@ export default function RootLayout({
           enableSystem
           disableTransitionOnChange
         >
-          {children}
+          <SmoothScroll>{children}</SmoothScroll>
+          <Cursor />
           <Toaster position="top-right" duration={5000} />
-          <div className="fixed right-4 bottom-4 z-50">
-            <ThemeToggle />
-          </div>
         </ThemeProvider>
       </body>
     </html>

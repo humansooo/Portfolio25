@@ -1,16 +1,23 @@
 export default function SectionHeading({
-  index,
   title,
+  count,
+  id,
 }: {
-  index: string
   title: string
+  count?: number
+  id?: string
 }) {
   return (
-    <div className="mb-12 flex items-baseline gap-4">
-      <span className="overline-label">
-        {index} / {title}
-      </span>
-      <span className="bg-border h-px flex-1 self-center" aria-hidden="true" />
-    </div>
+    <h2
+      id={id}
+      className="display flex items-start gap-[0.08em] px-5 text-[clamp(4.5rem,15vw,15rem)] font-black md:px-8"
+    >
+      {title}
+      {count !== undefined && (
+        <span className="text-cobalt dark:text-lilac font-sans text-[clamp(1rem,1.6vw,1.5rem)] leading-none font-medium tracking-normal normal-case tabular-nums">
+          ({count})
+        </span>
+      )}
+    </h2>
   )
 }
