@@ -213,3 +213,51 @@ html {
 ::-webkit-scrollbar-thumb:hover {
   background: hsl(var(--muted-foreground));
 }
+
+/* Film grain */
+@keyframes grain-shift {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  20% {
+    transform: translate(-5%, -10%);
+  }
+  40% {
+    transform: translate(-15%, 5%);
+  }
+  60% {
+    transform: translate(7%, -15%);
+  }
+  80% {
+    transform: translate(-10%, 10%);
+  }
+}
+
+.grain {
+  animation: fade-in 1.2s ease-out 0.6s both;
+}
+
+.grain-layer {
+  animation: grain-shift 8s steps(10) infinite;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Keyboard focus */
+:focus-visible {
+  outline: 1.5px solid hsl(var(--foreground) / 0.7);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .grain,
+  .grain-layer {
+    animation: none;
+  }
+}

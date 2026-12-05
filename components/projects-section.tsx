@@ -47,6 +47,7 @@ function ProjectRow({
       <Link
         href={project.link}
         target="_blank"
+        rel="noopener noreferrer"
         className={`${rowClass} hover:border-foreground/40`}
       >
         {inner}

@@ -48,6 +48,7 @@ export default function AboutSection() {
         <Link
           href={user.github}
           target="_blank"
+          rel="noopener noreferrer"
           className="text-muted-foreground hover:text-foreground text-sm transition-colors duration-300"
         >
           GitHub
@@ -55,6 +56,7 @@ export default function AboutSection() {
         <Link
           href={user.linkedin}
           target="_blank"
+          rel="noopener noreferrer"
           className="text-muted-foreground hover:text-foreground text-sm transition-colors duration-300"
         >
           LinkedIn

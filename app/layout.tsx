@@ -1,10 +1,11 @@
 import type React from 'react'
 import '@/app/globals.css'
-import type { Metadata } from 'next'
+import type { Metadata, Viewport } from 'next'
 import { Inter, Instrument_Serif, Geist_Mono } from 'next/font/google'
 import { ThemeProvider } from '@/lib/theme-provider'
 import { Toaster } from '@/components/ui/sonner'
 import { ThemeToggle } from '@/components/theme-toggle'
+import { user } from '@/constants/data'
 
 const inter = Inter({
   subsets: ['latin'],
@@ -53,7 +54,7 @@ export const metadata: Metadata = {
   authors: [
     {
       name: 'Himanshu Suthar',
-      url: 'https://linkedin.com/in/hmxnsu',
+      url: user.linkedin,
     },
   ],
   generator: 'Next.js',
@@ -75,7 +76,16 @@ export const metadata: Metadata = {
       'Full Stack and Mobile Developer with 3+ years building scalable web and mobile applications across healthtech, mobility, and SaaS.',
     url: 'https://himanshu.com',
     siteName: 'Himanshu Suthar | Full Stack Developer',
+    type: 'website',
+    locale: 'en_US',
   },
+}
+
+export const viewport: Viewport = {
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#ffffff' },
+    { media: '(prefers-color-scheme: dark)', color: '#0a0a0a' },
+  ],
 }
 
 export default function RootLayout({
@@ -89,9 +99,6 @@ export default function RootLayout({
       suppressHydrationWarning
       className={`${inter.variable} ${instrumentSerif.variable} ${geistMono.variable}`}
     >
-      <head>
-        <link rel="icon" href="/icon.svg" type="image/svg+xml" sizes="32x32" />
-      </head>
       <body className="overflow-x-hidden antialiased">
         <ThemeProvider
           attribute="class"

@@ -2,9 +2,8 @@
 
 import type React from 'react'
 import Link from 'next/link'
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { user } from '@/constants/data'
-import { useIsMobile } from '@/hooks/use-mobile'
 import { cn } from '@/lib/utils'
 
 const navItems = [
@@ -15,27 +14,37 @@ const navItems = [
 ]
 
 export default function Navbar() {
-  const isMobile = useIsMobile()
   const [isVisible, setIsVisible] = useState(true)
-  const [lastScrollY, setLastScrollY] = useState(0)
   const [isMobileOpen, setIsMobileOpen] = useState(false)
+  const lastScrollY = useRef(0)
 
   useEffect(() => {
     const handleScroll = () => {
       const currentScrollY = window.scrollY
-      if (currentScrollY > lastScrollY && currentScrollY > 80) {
-        setIsVisible(false)
-      } else {
-        setIsVisible(true)
-      }
-      setLastScrollY(currentScrollY)
+      setIsVisible(
+        currentScrollY <= lastScrollY.current || currentScrollY <= 80,
+      )
+      lastScrollY.current = currentScrollY
     }
 
     window.addEventListener('scroll', handleScroll, { passive: true })
-    return () => {
-      window.removeEventListener('scroll', handleScroll)
+    return () => window.removeEventListener('scroll', handleScroll)
+  }, [])
+
+  // Lock page scroll and allow Escape to close while the mobile menu is open
+  useEffect(() => {
+    if (!isMobileOpen) return
+    const previousOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setIsMobileOpen(false)
     }
-  }, [lastScrollY])
+    document.addEventListener('keydown', onKeyDown)
+    return () => {
+      document.body.style.overflow = previousOverflow
+      document.removeEventListener('keydown', onKeyDown)
+    }
+  }, [isMobileOpen])
 
   const handleSmoothScroll = (
     e: React.MouseEvent<HTMLAnchorElement>,
@@ -45,25 +54,36 @@ export default function Navbar() {
     e.preventDefault()
     const targetElement = document.getElementById(href.substring(1))
     targetElement?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    history.replaceState(null, '', href)
   }
+
+  const linkProps = (item: (typeof navItems)[number]) =>
+    item.external
+      ? { target: '_blank', rel: 'noopener noreferrer' }
+      : ({} as Record<string, never>)
 
   return (
     <>
       {/* Mobile menu overlay */}
       <div
+        id="mobile-menu"
+        inert={!isMobileOpen}
         className={cn(
-          'bg-background/80 fixed inset-0 z-40 backdrop-blur-lg transition-all duration-500',
+          'bg-background/80 fixed inset-0 z-40 backdrop-blur-lg transition-all duration-500 md:hidden',
           isMobileOpen
             ? 'pointer-events-auto opacity-100'
             : 'pointer-events-none opacity-0',
         )}
       >
-        <nav className="flex h-full flex-col items-start justify-center gap-6 px-10">
+        <nav
+          aria-label="Mobile"
+          className="flex h-full flex-col items-start justify-center gap-6 px-10"
+        >
           {navItems.map((item, i) => (
             <Link
               key={item.name}
               href={item.href}
-              target={item.external ? '_blank' : undefined}
+              {...linkProps(item)}
               onClick={(e) => {
                 handleSmoothScroll(e, item.href)
                 setIsMobileOpen(false)
@@ -90,33 +110,40 @@ export default function Navbar() {
       >
         <div className="from-background via-background/70 pointer-events-none absolute inset-0 bg-gradient-to-b to-transparent" />
         <div className="relative mx-auto flex h-20 w-full max-w-[672px] items-center justify-between px-6 md:px-8">
-          <Link href="/" className="display text-foreground text-xl">
+          <Link
+            href="/"
+            aria-label={`${user.name} — home`}
+            className="display text-foreground text-xl"
+          >
             HS<em>.</em>
           </Link>
 
-          {!isMobile ? (
-            <nav className="flex items-center gap-7">
-              {navItems.map((item) => (
-                <Link
-                  key={item.name}
-                  href={item.href}
-                  target={item.external ? '_blank' : undefined}
-                  onClick={(e) => handleSmoothScroll(e, item.href)}
-                  className="font-geist-mono text-muted-foreground hover:text-foreground text-[11px] tracking-widest uppercase transition-colors duration-300"
-                >
-                  {item.name}
-                </Link>
-              ))}
-            </nav>
-          ) : (
-            <button
-              onClick={() => setIsMobileOpen((v) => !v)}
-              aria-label="Toggle menu"
-              className="font-geist-mono text-muted-foreground hover:text-foreground text-[11px] tracking-widest uppercase transition-colors"
-            >
-              {isMobileOpen ? 'Close' : 'Menu'}
-            </button>
-          )}
+          <nav
+            aria-label="Primary"
+            className="hidden items-center gap-7 md:flex"
+          >
+            {navItems.map((item) => (
+              <Link
+                key={item.name}
+                href={item.href}
+                {...linkProps(item)}
+                onClick={(e) => handleSmoothScroll(e, item.href)}
+                className="font-geist-mono text-muted-foreground hover:text-foreground text-[11px] tracking-widest uppercase transition-colors duration-300"
+              >
+                {item.name}
+              </Link>
+            ))}
+          </nav>
+
+          <button
+            type="button"
+            onClick={() => setIsMobileOpen((v) => !v)}
+            aria-expanded={isMobileOpen}
+            aria-controls="mobile-menu"
+            className="font-geist-mono text-muted-foreground hover:text-foreground -mr-2 p-2 text-[11px] tracking-widest uppercase transition-colors md:hidden"
+          >
+            {isMobileOpen ? 'Close' : 'Menu'}
+          </button>
         </div>
       </header>
     </>

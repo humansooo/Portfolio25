@@ -1,12 +1,6 @@
 'use client'
-import { motion, scroll, useScroll, useTransform } from 'motion/react'
-import { useRef } from 'react'
+import { motion } from 'motion/react'
 export default function Graphic() {
-  const container = useRef(null)
-  const { scrollYProgress } = useScroll({
-    target: container,
-    offset: ['start start', 'end end'],
-  })
   return (
     <div className="fixed right-[-300px] bottom-[-300px] z-0 hidden lg:block">
       <motion.div

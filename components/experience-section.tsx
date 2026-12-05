@@ -19,12 +19,13 @@ export default function ExperienceSection() {
                 <Link
                   href={exp.link}
                   target="_blank"
+                  rel="noopener noreferrer"
                   className="text-foreground inline-flex items-baseline gap-1.5 text-lg font-medium tracking-tight"
                 >
                   <span>{exp.company}</span>
                   <ArrowUpRight
                     size={14}
-                    className="text-muted-foreground translate-y-0.5 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+                    className="text-muted-foreground translate-y-0.5 opacity-0 transition-opacity duration-300 group-hover:opacity-100 [@media(hover:none)]:opacity-60"
                   />
                 </Link>
               ) : (

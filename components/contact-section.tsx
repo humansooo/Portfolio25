@@ -28,18 +28,20 @@ export default function ContactSection() {
         fastest way to reach me is email.
       </p>
 
-      <div className="mt-10 space-y-0">
+      <div className="border-border mt-10 border-t">
         {links.map((link) => (
           <Link
             key={link.label}
             href={link.href}
-            target={link.href.startsWith('http') ? '_blank' : undefined}
-            className="group border-border hover:border-foreground/40 flex items-baseline justify-between gap-4 border-0 py-4 transition-colors duration-300"
+            {...(link.href.startsWith('http')
+              ? { target: '_blank', rel: 'noopener noreferrer' }
+              : {})}
+            className="group border-border hover:border-foreground/40 flex items-baseline justify-between gap-4 border-b py-4 transition-colors duration-300"
           >
             <span className="font-geist-mono text-muted-foreground text-[11px] tracking-widest uppercase">
               {link.label}
             </span>
-            <span className="text-foreground inline-flex items-center gap-1.5 text-sm">
+            <span className="text-foreground inline-flex min-w-0 items-center gap-1.5 text-sm break-all">
               {link.value}
               <ArrowUpRight
                 size={13}
