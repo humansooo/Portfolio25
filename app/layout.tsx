@@ -5,7 +5,7 @@ import { Inter, Instrument_Serif, Geist_Mono } from 'next/font/google'
 import { ThemeProvider } from '@/lib/theme-provider'
 import { Toaster } from '@/components/ui/sonner'
 import { ThemeToggle } from '@/components/theme-toggle'
-import { user } from '@/constants/data'
+import { site, user } from '@/constants/data'
 
 const inter = Inter({
   subsets: ['latin'],
@@ -26,10 +26,10 @@ const geistMono = Geist_Mono({
 })
 
 export const metadata: Metadata = {
-  title: 'Himanshu Suthar | Full Stack Developer',
-  applicationName: 'Himanshu Suthar | Full Stack Developer',
-  description:
-    'Full Stack and Mobile Developer with 3+ years building scalable web and mobile applications across healthtech, mobility, and SaaS. React, React Native, NestJS, TypeScript.',
+  metadataBase: new URL(site.url),
+  title: site.title,
+  applicationName: site.title,
+  description: site.description,
   keywords: [
     'Himanshu Suthar',
     'Full Stack Developer',
@@ -43,17 +43,17 @@ export const metadata: Metadata = {
     'Healthtech',
     'SaaS',
   ],
-  icons: {
-    icon: '/icon.svg',
+  alternates: {
+    canonical: '/',
   },
-  creator: 'Himanshu Suthar',
+  creator: user.name,
   formatDetection: {
     email: true,
     telephone: true,
   },
   authors: [
     {
-      name: 'Himanshu Suthar',
+      name: user.name,
       url: user.linkedin,
     },
   ],
@@ -61,24 +61,46 @@ export const metadata: Metadata = {
   robots: {
     index: true,
     follow: true,
-    noimageindex: true,
-    noarchive: true,
     googleBot: {
       index: true,
       follow: true,
-      noimageindex: true,
-      noarchive: true,
+      'max-image-preview': 'large',
+      'max-snippet': -1,
     },
   },
   openGraph: {
-    title: 'Himanshu Suthar | Full Stack Developer',
+    title: site.title,
     description:
       'Full Stack and Mobile Developer with 3+ years building scalable web and mobile applications across healthtech, mobility, and SaaS.',
-    url: 'https://himanshu.com',
-    siteName: 'Himanshu Suthar | Full Stack Developer',
+    url: '/',
+    siteName: site.title,
     type: 'website',
     locale: 'en_US',
   },
+  twitter: {
+    card: 'summary_large_image',
+    title: site.title,
+    description:
+      'Full Stack and Mobile Developer with 3+ years building scalable web and mobile applications across healthtech, mobility, and SaaS.',
+  },
+}
+
+const personJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: user.name,
+  jobTitle: user.title,
+  url: site.url,
+  image: `${site.url}/opengraph-image`,
+  sameAs: [user.github, user.linkedin],
+  knowsAbout: [
+    'React',
+    'React Native',
+    'Next.js',
+    'NestJS',
+    'TypeScript',
+    'FastAPI',
+  ],
 }
 
 export const viewport: Viewport = {
@@ -100,6 +122,12 @@ export default function RootLayout({
       className={`${inter.variable} ${instrumentSerif.variable} ${geistMono.variable}`}
     >
       <body className="overflow-x-hidden antialiased">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(personJsonLd).replace(/</g, '\\u003c'),
+          }}
+        />
         <ThemeProvider
           attribute="class"
           defaultTheme="light"

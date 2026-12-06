@@ -135,3 +135,10 @@ export const extras = [
     institution: 'Parul University',
   },
 ]
+
+export const site = {
+  url: 'https://hmnsu.in',
+  title: 'Himanshu Suthar | Full Stack Developer',
+  description:
+    'Full Stack and Mobile Developer with 3+ years building scalable web and mobile applications across healthtech, mobility, and SaaS. React, React Native, NestJS, TypeScript.',
+}
