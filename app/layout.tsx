@@ -47,6 +47,7 @@ export const metadata: Metadata = {
     canonical: '/',
   },
   creator: user.name,
+  category: 'technology',
   formatDetection: {
     email: true,
     telephone: true,
@@ -85,21 +86,47 @@ export const metadata: Metadata = {
   },
 }
 
-const personJsonLd = {
+const jsonLd = {
   '@context': 'https://schema.org',
-  '@type': 'Person',
-  name: user.name,
-  jobTitle: user.title,
-  url: site.url,
-  image: `${site.url}/opengraph-image`,
-  sameAs: [user.github, user.linkedin],
-  knowsAbout: [
-    'React',
-    'React Native',
-    'Next.js',
-    'NestJS',
-    'TypeScript',
-    'FastAPI',
+  '@graph': [
+    {
+      '@type': 'Person',
+      '@id': `${site.url}/#person`,
+      name: user.name,
+      jobTitle: user.title,
+      description: site.description,
+      url: site.url,
+      image: `${site.url}/opengraph-image`,
+      email: `mailto:${user.email}`,
+      worksFor: { '@type': 'Organization', name: 'FAE Bikes' },
+      sameAs: [user.github, user.linkedin],
+      knowsAbout: [
+        'React',
+        'React Native',
+        'Next.js',
+        'NestJS',
+        'TypeScript',
+        'FastAPI',
+        'PostgreSQL',
+        'CI/CD',
+      ],
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${site.url}/#website`,
+      name: site.title,
+      url: site.url,
+      inLanguage: 'en',
+      publisher: { '@id': `${site.url}/#person` },
+    },
+    {
+      '@type': 'ProfilePage',
+      '@id': `${site.url}/#profile`,
+      url: site.url,
+      name: site.title,
+      isPartOf: { '@id': `${site.url}/#website` },
+      mainEntity: { '@id': `${site.url}/#person` },
+    },
   ],
 }
 
@@ -125,7 +152,7 @@ export default function RootLayout({
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify(personJsonLd).replace(/</g, '\\u003c'),
+            __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c'),
           }}
         />
         <ThemeProvider

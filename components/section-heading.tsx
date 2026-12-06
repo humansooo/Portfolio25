@@ -7,9 +7,10 @@ export default function SectionHeading({
 }) {
   return (
     <div className="mb-12 flex items-baseline gap-4">
-      <span className="overline-label">
-        {index} / {title}
-      </span>
+      <h2 className="overline-label">
+        <span aria-hidden="true">{index} / </span>
+        {title}
+      </h2>
       <span className="bg-border h-px flex-1 self-center" aria-hidden="true" />
     </div>
   )
