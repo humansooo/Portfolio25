@@ -61,7 +61,7 @@ function ProjectRow({
 export default function ProjectsSection() {
   return (
     <section>
-      <SectionHeading index="02" title="Selected Projects" />
+      <SectionHeading index="03" title="Selected Projects" />
       <div>
         {projects.map((project, index) => (
           <ProjectRow key={index} project={project} index={index} />

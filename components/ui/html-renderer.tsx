@@ -9,6 +9,8 @@ interface HtmlRendererProps {
 }
 
 const MAX_HEIGHT = 120 // ~4 lines of text
+const FADE_MASK =
+  'linear-gradient(to bottom, #000 calc(100% - 2.75rem), transparent)'
 
 function processHtml(content: string) {
   return content
@@ -42,11 +44,15 @@ export function HtmlRenderer({ content, className }: HtmlRendererProps) {
 
   return (
     <div className={cn(className)}>
-      <div className="relative">
+      <div>
         <div
           ref={contentRef}
           className="overflow-hidden transition-[max-height] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
           style={{
+            // Fade the text itself rather than overlaying a solid colour, so
+            // whatever is behind it (e.g. the shader background) shows through.
+            maskImage: collapsed ? FADE_MASK : undefined,
+            WebkitMaskImage: collapsed ? FADE_MASK : undefined,
             maxHeight: !collapsible
               ? 'none'
               : collapsed
@@ -57,13 +63,6 @@ export function HtmlRenderer({ content, className }: HtmlRendererProps) {
           {...(containsHtml
             ? { dangerouslySetInnerHTML: { __html: processHtml(content) } }
             : { children: content })}
-        />
-        <div
-          aria-hidden="true"
-          className={cn(
-            'from-background pointer-events-none absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t to-transparent transition-opacity duration-300',
-            collapsed ? 'opacity-100' : 'opacity-0',
-          )}
         />
       </div>
       {collapsible && (

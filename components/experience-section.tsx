@@ -7,7 +7,7 @@ import { ArrowUpRight } from 'lucide-react'
 export default function ExperienceSection() {
   return (
     <section>
-      <SectionHeading index="01" title="Experience" />
+      <SectionHeading index="02" title="Experience" />
       <div className="space-y-14">
         {experiences.map((exp, index) => (
           <article key={index} className="group">

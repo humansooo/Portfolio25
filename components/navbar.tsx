@@ -3,10 +3,12 @@
 import type React from 'react'
 import Link from 'next/link'
 import { useEffect, useRef, useState } from 'react'
+import { useLenis } from 'lenis/react'
 import { user } from '@/constants/data'
 import { cn } from '@/lib/utils'
 
 const navItems = [
+  { name: 'Now', href: '#building' },
   { name: 'Work', href: '#experience' },
   { name: 'Projects', href: '#projects' },
   { name: 'Contact', href: '#contact' },
@@ -17,6 +19,7 @@ export default function Navbar() {
   const [isVisible, setIsVisible] = useState(true)
   const [isMobileOpen, setIsMobileOpen] = useState(false)
   const lastScrollY = useRef(0)
+  const lenis = useLenis()
 
   useEffect(() => {
     const handleScroll = () => {
@@ -36,15 +39,17 @@ export default function Navbar() {
     if (!isMobileOpen) return
     const previousOverflow = document.body.style.overflow
     document.body.style.overflow = 'hidden'
+    lenis?.stop()
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') setIsMobileOpen(false)
     }
     document.addEventListener('keydown', onKeyDown)
     return () => {
       document.body.style.overflow = previousOverflow
+      lenis?.start()
       document.removeEventListener('keydown', onKeyDown)
     }
-  }, [isMobileOpen])
+  }, [isMobileOpen, lenis])
 
   const handleSmoothScroll = (
     e: React.MouseEvent<HTMLAnchorElement>,
@@ -53,7 +58,9 @@ export default function Navbar() {
     if (!href.startsWith('#')) return
     e.preventDefault()
     const targetElement = document.getElementById(href.substring(1))
-    targetElement?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    if (!targetElement) return
+    if (lenis) lenis.scrollTo(targetElement, { duration: 1.4 })
+    else targetElement.scrollIntoView({ behavior: 'smooth', block: 'start' })
     history.replaceState(null, '', href)
   }
 

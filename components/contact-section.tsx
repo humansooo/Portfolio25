@@ -17,7 +17,7 @@ const links = [
 export default function ContactSection() {
   return (
     <section>
-      <SectionHeading index="05" title="Contact" />
+      <SectionHeading index="06" title="Contact" />
       <h3 className="display text-foreground text-3xl md:text-4xl">
         Have something in mind?
         <br />

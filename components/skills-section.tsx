@@ -12,7 +12,7 @@ const groups: { label: string; items: string[] }[] = [
 export default function SkillsSection() {
   return (
     <section>
-      <SectionHeading index="03" title="Skills" />
+      <SectionHeading index="04" title="Skills" />
       <dl className="space-y-5">
         {groups.map((group) => (
           <div

@@ -4,7 +4,7 @@ import SectionHeading from './section-heading'
 export default function EducationSection() {
   return (
     <section>
-      <SectionHeading index="04" title="Education" />
+      <SectionHeading index="05" title="Education" />
       <div className="space-y-10">
         {education.map((item, index) => (
           <div key={index}>

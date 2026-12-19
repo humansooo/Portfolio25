@@ -1,4 +1,5 @@
 import AboutSection from '@/components/about-section'
+import BuildingSection from '@/components/building-section'
 import ContactSection from '@/components/contact-section'
 import EducationSection from '@/components/education-section'
 import ExperienceSection from '@/components/experience-section'
@@ -11,7 +12,7 @@ import SiteFooter from '@/components/site-footer'
 
 export default async function Home() {
   return (
-    <div className="bg-background min-h-screen">
+    <div className="min-h-screen">
       <GrainAnimation />
       <Navbar />
       <main className="relative z-10 mx-auto w-full max-w-[672px] px-6 pb-[20vh] md:px-8">
@@ -19,6 +20,9 @@ export default async function Home() {
           <AboutSection />
         </div>
         <div className="space-y-28 pb-24 md:space-y-36">
+          <div id="building" className="scroll-mt-24">
+            <BuildingSection />
+          </div>
           <div id="experience" className="scroll-mt-24">
             <ExperienceSection />
           </div>

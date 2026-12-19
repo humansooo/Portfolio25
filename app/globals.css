@@ -148,6 +148,11 @@ html {
   scroll-padding-top: 6rem;
 }
 
+/* Lenis drives scrolling itself; native smoothing would fight it */
+html.lenis.lenis-smooth {
+  scroll-behavior: auto;
+}
+
 /* Serif display headline */
 .display {
   font-family: var(--font-serif-face), ui-serif, Georgia, serif;
@@ -242,10 +247,79 @@ html {
   animation: grain-shift 8s steps(10) infinite;
 }
 
+.shader-bg {
+  animation: fade-in 1.2s ease-out both;
+}
+
+/* With the shader on: stronger secondary text, and no solid fade strips */
+html[data-shader='on']:not(.dark) {
+  --muted-foreground: 0 0% 30%;
+}
+
+html.dark[data-shader='on'] {
+  --muted-foreground: 0 0% 74%;
+}
+
+.progressive-tint {
+  transition: opacity 0.5s ease;
+}
+
+html[data-shader='on'] .progressive-tint {
+  opacity: 0;
+}
+
+/* Background settings panel: springy rise in, quick settle out */
+.settings-panel {
+  transform-origin: var(--radix-popover-content-transform-origin);
+}
+
+.settings-panel[data-state='open'] {
+  animation: panel-in 0.42s cubic-bezier(0.22, 1.2, 0.36, 1) both;
+}
+
+.settings-panel[data-state='closed'] {
+  animation: panel-out 0.18s cubic-bezier(0.4, 0, 1, 1) both;
+}
+
+@keyframes panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.94);
+    filter: blur(6px);
+  }
+}
+
+@keyframes panel-out {
+  to {
+    opacity: 0;
+    transform: translateY(4px) scale(0.97);
+    filter: blur(4px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .settings-panel[data-state] {
+    animation-duration: 0.01ms;
+  }
+}
+
 @keyframes fade-in {
   from {
     opacity: 0;
   }
+}
+
+/* "Live" status dot */
+@keyframes live-ping {
+  75%,
+  100% {
+    transform: scale(2.6);
+    opacity: 0;
+  }
+}
+
+.live-ping {
+  animation: live-ping 2s cubic-bezier(0, 0, 0.2, 1) infinite;
 }
 
 /* Keyboard focus */
@@ -257,7 +331,8 @@ html {
 
 @media (prefers-reduced-motion: reduce) {
   .grain,
-  .grain-layer {
+  .grain-layer,
+  .live-ping {
     animation: none;
   }
 }

@@ -44,6 +44,25 @@ export const experiences = [
   },
 ]
 
+/** What I'm working on right now. Shown in the "Now" section. */
+export const building = [
+  {
+    title: 'Bridge',
+    status: 'Working prototype',
+    description:
+      'See and control your Android phone from a Mac or PC over any network, even when it is locked, with a shared clipboard and notifications.',
+    skills: ['Kotlin', 'Swift', 'Rust', 'iroh'],
+    link: 'https://github.com/humansooo/Bridge',
+  },
+  {
+    title: 'FAE platform rewrite',
+    status: 'In progress',
+    description:
+      'Rebuilding the FAE Bikes backend as a Python (FastAPI) mono-repo across three apps: Retail, Hub and Dashboard.',
+    skills: ['Python', 'FastAPI', 'Mono-repo'],
+  },
+]
+
 export const projects = [
   {
     title: 'Training Portal – Parul Sevashram Hospital',

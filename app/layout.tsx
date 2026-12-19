@@ -5,6 +5,9 @@ import { Inter, Instrument_Serif, Geist_Mono } from 'next/font/google'
 import { ThemeProvider } from '@/lib/theme-provider'
 import { Toaster } from '@/components/ui/sonner'
 import { ThemeToggle } from '@/components/theme-toggle'
+import { ShaderToggle } from '@/components/shader-toggle'
+import ShaderBackground from '@/components/shader-background'
+import SmoothScroll from '@/components/smooth-scroll'
 import { site, user } from '@/constants/data'
 
 const inter = Inter({
@@ -161,9 +164,11 @@ export default function RootLayout({
           enableSystem
           disableTransitionOnChange
         >
-          {children}
+          <ShaderBackground />
+          <SmoothScroll>{children}</SmoothScroll>
           <Toaster position="top-right" duration={5000} />
-          <div className="fixed right-4 bottom-4 z-50">
+          <div className="fixed right-4 bottom-4 z-50 flex items-center gap-2">
+            <ShaderToggle />
             <ThemeToggle />
           </div>
         </ThemeProvider>
