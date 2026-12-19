@@ -65,26 +65,39 @@ const DEFAULTS: ShaderSettings = {
   palette: 'mono',
 }
 
+const MOBILE_QUERY = '(max-width: 767px)'
+
+/** Defaults for this device: phones get Ridges, larger screens Silk. */
+function deviceDefaults(): ShaderSettings {
+  try {
+    if (window.matchMedia(MOBILE_QUERY).matches) {
+      return { ...DEFAULTS, pattern: 'ridges' }
+    }
+  } catch {}
+  return DEFAULTS
+}
+
 const KEY = 'bg-shader'
 const listeners = new Set<() => void>()
 let cache: ShaderSettings | null = null
 
 function read(): ShaderSettings {
   if (cache) return cache
-  let next = DEFAULTS
+  const defaults = deviceDefaults()
+  let next = defaults
   try {
     const raw = localStorage.getItem(KEY)
-    if (raw === 'off') next = { ...DEFAULTS, enabled: false }
+    if (raw === 'off') next = { ...defaults, enabled: false }
     else if (raw) {
       const parsed = JSON.parse(raw) as Partial<ShaderSettings>
       next = {
-        enabled: parsed.enabled ?? DEFAULTS.enabled,
+        enabled: parsed.enabled ?? defaults.enabled,
         pattern: PATTERNS.some((p) => p.id === parsed.pattern)
           ? parsed.pattern!
-          : DEFAULTS.pattern,
+          : defaults.pattern,
         palette: PALETTES.some((p) => p.id === parsed.palette)
           ? parsed.palette!
-          : DEFAULTS.palette,
+          : defaults.palette,
       }
     }
   } catch {}

@@ -76,7 +76,8 @@ export const metadata: Metadata = {
   openGraph: {
     title: site.title,
     description: site.description,
-    url: '/',
+    // No og:url: crawlers then key the card on the exact link shared, so a
+    // variant like /?v=2 forces a fresh preview. Search canonical stays '/'.
     siteName: site.title,
     type: 'website',
     locale: 'en_US',
