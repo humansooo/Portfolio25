@@ -1,6 +1,6 @@
 export const user = {
   name: 'Himanshu Suthar',
-  title: 'Full Stack Developer',
+  title: 'Product Engineer',
   email: 'himanshuforpro@gmail.com',
   phone: '+918320330695',
   github: 'https://github.com/humansooo',
@@ -150,7 +150,7 @@ export const extras = [
 
 export const site = {
   url: 'https://hmnsu.in',
-  title: 'Himanshu Suthar | Full Stack Developer',
+  title: 'Himanshu Suthar | Product Engineer',
   description:
     'Full Stack and Mobile Developer with 3+ years building scalable web and mobile applications across healthtech, mobility, and SaaS. React, React Native, NestJS, TypeScript.',
 }

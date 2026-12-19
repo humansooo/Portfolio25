@@ -28,6 +28,9 @@ const geistMono = Geist_Mono({
   weight: ['400', '500'],
 })
 
+const previewDescription =
+  'Full stack and mobile developer. Three+ years shipping React Native, NestJS and TypeScript across healthtech, mobility and SaaS. Now building Nok at Kno Studio.'
+
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: site.title,
@@ -35,6 +38,7 @@ export const metadata: Metadata = {
   description: site.description,
   keywords: [
     'Himanshu Suthar',
+    'Product Engineer',
     'Full Stack Developer',
     'Mobile Developer',
     'React Native',
@@ -74,8 +78,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: site.title,
-    description:
-      'Full Stack and Mobile Developer with 3+ years building scalable web and mobile applications across healthtech, mobility, and SaaS.',
+    description: previewDescription,
     url: '/',
     siteName: site.title,
     type: 'website',
@@ -84,8 +87,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: site.title,
-    description:
-      'Full Stack and Mobile Developer with 3+ years building scalable web and mobile applications across healthtech, mobility, and SaaS.',
+    description: previewDescription,
   },
 }
 
@@ -134,10 +136,8 @@ const jsonLd = {
 }
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#ffffff' },
-    { media: '(prefers-color-scheme: dark)', color: '#0a0a0a' },
-  ],
+  // The site opens in dark mode, so browser chrome matches it.
+  themeColor: '#0a0a0a',
 }
 
 export default function RootLayout({

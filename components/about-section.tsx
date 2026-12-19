@@ -10,7 +10,7 @@ export default function AboutSection() {
         className="overline-label fade-up"
         style={{ '--fade-delay': '0ms' } as React.CSSProperties}
       >
-        Himanshu Suthar — Full Stack Developer
+        {user.name} — {user.title}
       </p>
 
       <h1

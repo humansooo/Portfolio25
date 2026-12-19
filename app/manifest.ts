@@ -1,5 +1,6 @@
 import type { MetadataRoute } from 'next'
 import { site, user } from '@/constants/data'
+import { INK } from '@/lib/brand'
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
@@ -8,11 +9,18 @@ export default function manifest(): MetadataRoute.Manifest {
     description: site.description,
     start_url: '/',
     display: 'standalone',
-    background_color: '#ffffff',
-    theme_color: '#0a0a0a',
+    background_color: INK,
+    theme_color: INK,
     icons: [
       { src: '/icon.svg', sizes: 'any', type: 'image/svg+xml' },
-      { src: '/apple-icon', sizes: '180x180', type: 'image/png' },
+      { src: '/icon-192.png', sizes: '192x192', type: 'image/png' },
+      { src: '/icon-512.png', sizes: '512x512', type: 'image/png' },
+      {
+        src: '/icon-maskable-512.png',
+        sizes: '512x512',
+        type: 'image/png',
+        purpose: 'maskable',
+      },
     ],
   }
 }
