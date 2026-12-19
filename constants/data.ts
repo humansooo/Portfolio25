@@ -152,5 +152,5 @@ export const site = {
   url: 'https://hmnsu.in',
   title: 'Himanshu Suthar | Product Engineer',
   description:
-    'Full Stack and Mobile Developer with 3+ years building scalable web and mobile applications across healthtech, mobility, and SaaS. React, React Native, NestJS, TypeScript.',
+    'Product engineer with 3+ years shipping React Native, NestJS and TypeScript across healthtech, mobility and SaaS. Now building Nok, a coding agent, at Kno Studio.',
 }

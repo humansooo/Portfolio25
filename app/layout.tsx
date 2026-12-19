@@ -28,9 +28,6 @@ const geistMono = Geist_Mono({
   weight: ['400', '500'],
 })
 
-const previewDescription =
-  'Full stack and mobile developer. Three+ years shipping React Native, NestJS and TypeScript across healthtech, mobility and SaaS. Now building Nok at Kno Studio.'
-
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: site.title,
@@ -78,7 +75,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: site.title,
-    description: previewDescription,
+    description: site.description,
     url: '/',
     siteName: site.title,
     type: 'website',
@@ -87,7 +84,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: site.title,
-    description: previewDescription,
+    description: site.description,
   },
 }
 
