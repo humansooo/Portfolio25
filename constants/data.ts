@@ -44,22 +44,15 @@ export const experiences = [
   },
 ]
 
-/** What I'm working on right now. Shown in the "Now" section. */
+/** What I'm working on right now. Shown in the "Currently Building" section. */
 export const building = [
   {
-    title: 'Bridge',
-    status: 'Working prototype',
+    title: 'Nok',
+    org: 'Kno Studio',
+    status: 'V0 · In development',
     description:
-      'See and control your Android phone from a Mac or PC over any network, even when it is locked, with a shared clipboard and notifications.',
-    skills: ['Kotlin', 'Swift', 'Rust', 'iroh'],
-    link: 'https://github.com/humansooo/Bridge',
-  },
-  {
-    title: 'FAE platform rewrite',
-    status: 'In progress',
-    description:
-      'Rebuilding the FAE Bikes backend as a Python (FastAPI) mono-repo across three apps: Retail, Hub and Dashboard.',
-    skills: ['Python', 'FastAPI', 'Mono-repo'],
+      'A local-first desktop coding agent that runs on your own Claude Code and Codex subscriptions, adding multi-repo context, layered memory and skills, and a phone app for remote sessions.',
+    skills: ['TypeScript', 'React', 'Node.js', 'SQLite', 'MCP', 'Turborepo'],
   },
 ]
 

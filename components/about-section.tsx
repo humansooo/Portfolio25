@@ -17,18 +17,17 @@ export default function AboutSection() {
         className="display fade-up text-foreground mt-8 text-[2.5rem] md:text-[3.25rem]"
         style={{ '--fade-delay': '120ms' } as React.CSSProperties}
       >
-        Building <em>software</em> that ships —
-        <br className="hidden md:block" /> from Play Store releases
-        <br className="hidden md:block" /> to production dashboards.
+        Building software with
+        <br className="hidden md:block" /> <em>nothing obvious</em> to knock.
       </h1>
 
       <p
         className="fade-up text-muted-foreground mt-8 max-w-[46ch] text-[15px] leading-relaxed"
         style={{ '--fade-delay': '240ms' } as React.CSSProperties}
       >
-        Three+ years shipping React Native, NestJS and TypeScript daily — across
-        healthtech, mobility and SaaS. I own products end to end: architecture,
-        CI/CD, and everything in between.
+        Three+ years shipping React Native, NestJS and TypeScript across
+        healthtech, mobility and SaaS. Right now I&apos;m building Nok, a
+        local-first coding agent, at Kno Studio.
       </p>
 
       <div

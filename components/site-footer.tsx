@@ -7,7 +7,7 @@ export default function SiteFooter() {
         © {new Date().getFullYear()} {user.name}
       </p>
       <p className="display text-muted-foreground text-sm italic">
-        Made with care, shipped with CI.
+        Made with care, shipping from BLR.
       </p>
     </footer>
   )

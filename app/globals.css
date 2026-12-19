@@ -309,6 +309,13 @@ html[data-shader='on'] .progressive-tint {
   }
 }
 
+/* Navbar items float over the page: a soft halo in the page colour keeps
+   them legible without a bar behind them */
+.nav-lift {
+  filter: drop-shadow(0 0 6px hsl(var(--background) / 0.85))
+    drop-shadow(0 1px 2px hsl(var(--background) / 0.6));
+}
+
 /* "Live" status dot */
 @keyframes live-ping {
   75%,

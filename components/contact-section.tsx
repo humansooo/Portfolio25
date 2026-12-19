@@ -5,7 +5,8 @@ import { ArrowUpRight } from 'lucide-react'
 
 const links = [
   { label: 'Email', href: `mailto:${user.email}`, value: user.email },
-  { label: 'Phone', href: `tel:${user.phone}`, value: user.phone },
+  // Phone hidden for now:
+  // { label: 'Phone', href: `tel:${user.phone}`, value: user.phone },
   { label: 'GitHub', href: user.github, value: 'github.com/humansooo' },
   {
     label: 'LinkedIn',

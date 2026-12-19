@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from 'react'
 import { useLenis } from 'lenis/react'
 import { user } from '@/constants/data'
 import { cn } from '@/lib/utils'
+import { Logo } from './logo'
 
 const navItems = [
   { name: 'Now', href: '#building' },
@@ -115,14 +116,13 @@ export default function Navbar() {
           isVisible || isMobileOpen ? 'translate-y-0' : '-translate-y-full',
         )}
       >
-        <div className="from-background via-background/70 pointer-events-none absolute inset-0 bg-gradient-to-b to-transparent" />
         <div className="relative mx-auto flex h-20 w-full max-w-[672px] items-center justify-between px-6 md:px-8">
           <Link
             href="/"
             aria-label={`${user.name} — home`}
-            className="display text-foreground text-xl"
+            className="nav-lift text-foreground transition-opacity duration-300 hover:opacity-80"
           >
-            HS<em>.</em>
+            <Logo className="h-6 w-6" />
           </Link>
 
           <nav
@@ -135,7 +135,7 @@ export default function Navbar() {
                 href={item.href}
                 {...linkProps(item)}
                 onClick={(e) => handleSmoothScroll(e, item.href)}
-                className="font-geist-mono text-muted-foreground hover:text-foreground text-[11px] tracking-widest uppercase transition-colors duration-300"
+                className="nav-lift font-geist-mono text-muted-foreground hover:text-foreground text-[11px] tracking-widest uppercase transition-colors duration-300"
               >
                 {item.name}
               </Link>
@@ -147,7 +147,7 @@ export default function Navbar() {
             onClick={() => setIsMobileOpen((v) => !v)}
             aria-expanded={isMobileOpen}
             aria-controls="mobile-menu"
-            className="font-geist-mono text-muted-foreground hover:text-foreground -mr-2 p-2 text-[11px] tracking-widest uppercase transition-colors md:hidden"
+            className="nav-lift font-geist-mono text-muted-foreground hover:text-foreground -mr-2 p-2 text-[11px] tracking-widest uppercase transition-colors md:hidden"
           >
             {isMobileOpen ? 'Close' : 'Menu'}
           </button>
