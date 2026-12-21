@@ -15,7 +15,7 @@ export default function EducationSection() {
               {item.degree}
             </h3>
             <p className="text-muted-foreground mt-1 text-sm">
-              {item.institution} — {item.location}
+              {item.institution}, {item.location}
             </p>
           </div>
         ))}

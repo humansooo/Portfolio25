@@ -123,7 +123,7 @@ export async function renderOgImage() {
 
         <div style={{ display: 'flex', flexDirection: 'column' }}>
           <div style={{ ...label, color: MUTED }}>
-            {`${user.name} — ${user.title}`}
+            {`${user.name} · ${user.title}`}
           </div>
           <div
             style={{

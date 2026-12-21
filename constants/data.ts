@@ -16,7 +16,7 @@ export const experiences = [
     title: 'Software Engineer',
     company: 'FAE Bikes',
     description:
-      '<ul> <li>Architected and deployed a 10-module internal dashboard using Builder, Factory, and Strategy design patterns, integrated with a CI/CD pipeline that reduced deployment time by 54% (11 min → 6 min)</li> <li>Refactored the core CRM serving 100+ internal users across Tickets, Clients, Users, Leads, and Rentals — maintaining ~99% uptime while significantly improving UI/UX and boosting Lighthouse performance score from 72 → 91 (+26%)</li> <li>Contributing to a Python (FastAPI) mono-repo rewrite across 3 sub-apps (Retail, Hub, Dashboard), delivering 10+ modules and improving backend modularity and long-term scalability</li> <li>Upgraded FAE mobile apps from Expo v50 to v54 and migrated to React Native&apos;s new architecture, cutting crash rate by 12%</li> <li>Rescued the FAE App from a long-neglected state — resolved compatibility issues, implemented edge-to-edge UI and 16KB page size support, and successfully shipped an updated release to the Play Store</li> </ul>',
+      '<ul> <li>Architected and deployed a 10-module internal dashboard using Builder, Factory, and Strategy design patterns, integrated with a CI/CD pipeline that reduced deployment time by 54% (11 min → 6 min)</li> <li>Refactored the core CRM serving 100+ internal users across Tickets, Clients, Users, Leads, and Rentals, maintaining ~99% uptime while significantly improving UI/UX and boosting Lighthouse performance score from 72 → 91 (+26%)</li> <li>Contributing to a Python (FastAPI) mono-repo rewrite across 3 sub-apps (Retail, Hub, Dashboard), delivering 10+ modules and improving backend modularity and long-term scalability</li> <li>Upgraded FAE mobile apps from Expo v50 to v54 and migrated to React Native&apos;s new architecture, cutting crash rate by 12%</li> <li>Rescued the FAE App from a long-neglected state: resolved compatibility issues, implemented edge-to-edge UI and 16KB page size support, and successfully shipped an updated release to the Play Store</li> </ul>',
     link: 'https://play.google.com/store/apps/details?id=com.faebikes.faeapp&hl=en_IN/',
   },
   {
@@ -40,7 +40,7 @@ export const experiences = [
     title: 'Mobile Developer Intern',
     company: 'MedRef',
     description:
-      '<ul> <li>Led end-to-end design and development of a healthcare mobile app in React Native as the sole mobile developer</li> <li>Shipped 3 core features — appointment scheduling, patient records, and telehealth — with a focus on intuitive UX and seamless API integration</li> </ul>',
+      '<ul> <li>Led end-to-end design and development of a healthcare mobile app in React Native as the sole mobile developer</li> <li>Shipped 3 core features (appointment scheduling, patient records, and telehealth) with a focus on intuitive UX and seamless API integration</li> </ul>',
   },
 ]
 
@@ -58,7 +58,7 @@ export const building = [
 
 export const projects = [
   {
-    title: 'Training Portal – Parul Sevashram Hospital',
+    title: 'Training Portal, Parul Sevashram Hospital',
     description:
       'Training and staff management portal for 1,500+ users with real-time chat and role-based access control.',
     skills: [

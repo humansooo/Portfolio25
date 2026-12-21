@@ -119,7 +119,7 @@ export default function Navbar() {
         <div className="relative mx-auto flex h-20 w-full max-w-[672px] items-center justify-between px-6 md:px-8">
           <Link
             href="/"
-            aria-label={`${user.name} — home`}
+            aria-label={`${user.name}, home`}
             className="nav-lift text-foreground transition-opacity duration-300 hover:opacity-80"
           >
             <Logo className="h-6 w-6" />

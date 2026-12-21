@@ -18,7 +18,7 @@ function processHtml(content: string) {
     .replace(/<ul>/g, "<ul class='mt-2 space-y-1.5'>")
     .replace(
       /<li>/g,
-      '<li class=\'relative pl-5 text-sm before:absolute before:left-0 before:content-["—"] before:opacity-40\'>',
+      '<li class=\'relative pl-5 text-sm before:absolute before:left-0 before:content-["•"] before:opacity-40\'>',
     )
     .replace(/<b>/g, "<b class='font-bold'>")
 }
