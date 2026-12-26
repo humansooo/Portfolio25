@@ -50,6 +50,7 @@ export const building = [
     title: 'Nok',
     org: 'Kno Studio',
     status: 'V0 · In development',
+    link: 'https://nok.hmnsu.in/',
     description:
       'A local-first desktop coding agent that runs on your own Claude Code and Codex subscriptions, adding multi-repo context, layered memory and skills, and a phone app for remote sessions.',
     skills: ['TypeScript', 'React', 'Node.js', 'SQLite', 'MCP', 'Turborepo'],
